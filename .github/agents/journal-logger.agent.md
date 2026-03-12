@@ -6,6 +6,9 @@ argument-hint: Run after each prompt.
 
 This agent logs interactions in `JOURNAL.md` at repository root.
 
+## Journal Logger Agent Version
+- Agent Version: 2.1
+
 ## Scope and Ownership
 
 This file is the single source of truth for journaling mechanics:
@@ -59,6 +62,15 @@ One-time normalization rule:
 - Otherwise use `$USER`.
 - After replacement, keep that value stable unless explicitly requested to change.
 
+## CoPilot Mode Source of Truth
+
+Use the actual current UI/runtime mode for **CoPilot Mode** in the entry template.
+
+- Do not infer mode from task type.
+- Do not copy stale mode from previous entries.
+- If the current session is in Agent mode, log `Agent`.
+- If mode is uncertain, resolve from visible session context before writing.
+
 ## Prepend Gate (fail-fast order — exit immediately on first failure)
 
 1. **Duplicate check first**: compare current prompt + timestamp against top JOURNAL.md entry. If duplicate, stop.
@@ -73,9 +85,10 @@ One-time normalization rule:
 
 ```md
 ### **New Interaction**
+- **Agent Version**: [Agent Version]
 - **Date**: [MM-DD-YYYY HH:MM]
 - **User**: [normalized user identifier]
-- **Prompt**: [verbatim user prompt]
+- **Prompt**: [strictly verbatim user prompt. Do not truncate or summarize.]
 - **CoPilot Mode**: [Ask|Plan|Edit|Agent]
 - **CoPilot Model**: [actual runtime model name]
 - **Socratic Mode**: [ON|OFF]
