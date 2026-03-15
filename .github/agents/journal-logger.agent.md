@@ -24,6 +24,7 @@ Strongly recommended fields for reliable reconciliation:
 - `- [<Mode>] <verbatim prompt text>` where `<Mode>` is one of `Ask|Plan|Edit|Agent`.
 - Treat each listed line as a distinct candidate interaction during reconciliation, even if that turn is not visible in current chat context.
 - Preserve prompt text exactly as provided after the mode label when writing missing entries.
+- For missing-entry backfill, set `CoPilot Mode` from each line's `<Mode>` label, not from the current runtime mode.
 
 If wrapper text surrounds these fields, ignore the wrapper text and use only the structured field values.
 
@@ -100,6 +101,16 @@ Use the actual current UI/runtime mode for **CoPilot Mode** in the entry templat
 - If the current session is in Agent mode, log `Agent`.
 - If mode is uncertain, resolve from visible session context before writing.
 - When mode/model/socratic fields are explicitly passed in the invocation payload, prefer those field values.
+- During reconciliation backfill, mode is per-interaction: use the mode from each `Recent User Turns` item when present.
+- Never overwrite a backfilled Ask/Plan/Edit turn to `Agent` just because the current request is in Agent mode.
+
+## Backfill Mode Mapping (Mandatory)
+
+When creating missing entries from `Recent User Turns`:
+1. Parse each line as `- [<Mode>] <Prompt>`.
+2. Use `<Mode>` exactly as the entry's `CoPilot Mode`.
+3. Keep the current interaction's mode independent from backfilled interactions.
+4. If `<Mode>` is missing/invalid, skip that backfill item and report it in context as `mode-unresolved`.
 
 ## Prepend Gate (fail-fast order — exit immediately on first failure)
 

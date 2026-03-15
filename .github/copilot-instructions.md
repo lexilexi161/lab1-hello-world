@@ -61,6 +61,10 @@ For the `User` field in `JOURNAL.md`, use a git/github user identifier (prefer `
 `Recent User Turns: <newline-delimited recent prompts with mode labels, newest first>`
 `Reconciliation Window Note: <how many recent turns were supplied to logger>`
 
+For `Recent User Turns`, each line must follow:
+`- [Ask|Plan|Edit|Agent] <exact prompt text>`
+and must use the true mode of that original turn (do not label everything as Agent).
+
 Do not invoke `@journal-logger` with only a meta-instruction like `log the current interaction`, because that causes the logger to record the wrapper instruction instead of the user's actual prompt.
 
 ## Socratic Directive:
