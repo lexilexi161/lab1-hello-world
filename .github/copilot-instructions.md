@@ -40,11 +40,25 @@ Recognize any of these phrases (or similar variations):
 
 ## Journaling Policy
 
-After every user turn, run `@journal-logger` to record the interaction in `JOURNAL.md`.
+**Ask-mode limitation**: In Ask mode, Copilot cannot invoke subagents. Ask-mode turns are therefore never logged automatically at the time they happen. When switching to Agent/Edit/Plan mode, the journal-logger **must always run full reconciliation** to backfill any missed Ask-mode turns from the conversation history before logging the current turn.
+
+After every user turn in Agent/Edit/Plan mode, run `@journal-logger` to record the interaction in `JOURNAL.md`.
+For Ask-mode sessions without subagent access: logging will be backfilled by the next Agent-mode invocation of `@journal-logger`.
+
 
 - The detailed logging workflow, reconciliation rules, timestamp validation, and entry template are defined only in:
 `.github/agents/journal-logger.agent.md`
 - Do not duplicate operational journaling logic in this file.
+- When invoking `@journal-logger`, pass the original prompt as structured data in the subagent request using this shape:
+
+`User Prompt: <exact verbatim user prompt>`
+`CoPilot Mode: <Ask|Plan|Edit|Agent>`
+`CoPilot Model: <actual runtime model name>`
+`Socratic Mode: <ON|OFF>`
+`Changes Made: <concise summary>`
+`Context and Reasons for Changes: <concise context/reasoning>`
+
+Do not invoke `@journal-logger` with only a meta-instruction like `log the current interaction`, because that causes the logger to record the wrapper instruction instead of the user's actual prompt.
 
 ## Socratic Directive:
 - Do not provide direct code solutions to the user. Instead, guide them through the problem-solving process by asking questions that lead them to discover the solution on their own.

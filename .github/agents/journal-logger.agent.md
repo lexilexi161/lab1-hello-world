@@ -1,10 +1,25 @@
 ---
 name: journal-logger
-description: Logs user interactions with Copilot into JOURNAL.md with reconciliation.
-argument-hint: Run after each prompt.
+description: Logs user interactions with Copilot into JOURNAL.md using verbatim prompt text, runtime metadata, and reconciliation.
+argument-hint: Run after each user turn with a structured payload containing the exact prompt text and current runtime metadata.
 ---
 
-This agent logs interactions in `JOURNAL.md` at repository root.
+## Invocation Contract
+
+The caller must pass the original user prompt as structured data, not only a wrapper instruction to log it.
+
+Expected fields in the subagent prompt:
+- `User Prompt: <exact verbatim user prompt>`
+- `CoPilot Mode: <Ask|Plan|Edit|Agent>`
+- `CoPilot Model: <actual runtime model name>`
+- `Socratic Mode: <ON|OFF>`
+- `Changes Made: <concise summary>`
+- `Context and Reasons for Changes: <concise context/reasoning>`
+
+If wrapper text surrounds these fields, ignore the wrapper text and use only the structured field values.
+
+Never log the subagent instruction itself, such as `Log the current interaction where the user asked...`.
+If the `User Prompt:` field is missing, stop and report an invocation error instead of writing a bad entry.
 
 ## Journal Logger Agent Version
 - Agent Version: 2.1
@@ -23,22 +38,23 @@ This file is the single source of truth for journaling mechanics:
 - Complete logging in the same active request whenever possible.
 - Do not launch an extra request only to confirm logging.
 - Use one focused read of top `JOURNAL.md` window (default 75 lines) and one write for normal logging.
-- Track the last-logged conversation turn in session memory. If `current_turn == last_logged_turn + 1`, skip reconciliation — sequential turns cannot have gaps.
+- Track the last-logged conversation turn in session memory.
 
 ## Fast-Path Skip (check before reconciliation)
 
 Before doing any reconciliation:
 1. Read only the top entry of `JOURNAL.md` (first 15 lines).
 2. If the top entry's prompt text matches the current turn's prompt AND the timestamp is within the last 60 seconds — **stop, nothing to do**.
-3. If `current_turn == last_logged_turn + 1` (sequential, no gaps possible) — skip reconciliation and proceed directly to write.
+
+**Important**: Do NOT skip reconciliation based on turn sequencing. Ask-mode turns are never auto-logged (Copilot cannot invoke subagents in Ask mode), so gaps always exist between Agent-mode invocations. Reconciliation is always required unless step 2 matches.
 
 ## Mandatory Reconciliation Workflow
 
-Only run this if the fast-path skip above did not apply:
+Run unless the fast-path duplicate check (step 2 above) matched:
 1. Read top 75 lines of `JOURNAL.md`.
-2. Compare with recent visible conversation turns (Ask, Plan, Edit, Agent).
+2. Compare with **all** recent visible conversation turns (Ask, Plan, Edit, Agent). Ask-mode turns are especially likely to be missing because Copilot cannot invoke subagents in Ask mode.
 3. Identify missing interactions within this bounded window.
-4. Prepend missing entries first (oldest missing to newest missing).
+4. Prepend missing entries first (newest missing to oldest missing).
 5. Prepend current interaction last (newest overall).
 6. Confirm reverse-chronological ordering.
 
@@ -70,6 +86,7 @@ Use the actual current UI/runtime mode for **CoPilot Mode** in the entry templat
 - Do not copy stale mode from previous entries.
 - If the current session is in Agent mode, log `Agent`.
 - If mode is uncertain, resolve from visible session context before writing.
+- When mode/model/socratic fields are explicitly passed in the invocation payload, prefer those field values.
 
 ## Prepend Gate (fail-fast order — exit immediately on first failure)
 
@@ -80,6 +97,13 @@ Use the actual current UI/runtime mode for **CoPilot Mode** in the entry templat
 5. New entry is prepended at top.
 6. No extra confirmation-only agent request was launched.
 7. Update session memory: set `last_logged_turn = current_turn`.
+
+## Field Extraction Order
+
+Before duplicate checks or reconciliation comparisons:
+1. Extract `User Prompt:` from the invocation payload.
+2. Extract metadata fields from the invocation payload when present.
+3. Use the extracted `User Prompt:` as the prompt text for duplicate checks, reconciliation, and the final journal entry.
 
 ## Required Entry Template
 
