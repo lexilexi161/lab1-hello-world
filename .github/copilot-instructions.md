@@ -44,6 +44,7 @@ Recognize any of these phrases (or similar variations):
 
 After every user turn in Agent/Edit/Plan mode, run `@journal-logger` to record the interaction in `JOURNAL.md`.
 For Ask-mode sessions without subagent access: logging will be backfilled by the next Agent-mode invocation of `@journal-logger`.
+For the `User` field in `JOURNAL.md`, use a git/github user identifier (prefer `git config user.email`, then `git config user.name`, then explicit GitHub username metadata, then `$USER`).
 
 
 - The detailed logging workflow, reconciliation rules, timestamp validation, and entry template are defined only in:
@@ -57,6 +58,8 @@ For Ask-mode sessions without subagent access: logging will be backfilled by the
 `Socratic Mode: <ON|OFF>`
 `Changes Made: <concise summary>`
 `Context and Reasons for Changes: <concise context/reasoning>`
+`Recent User Turns: <newline-delimited recent prompts with mode labels, newest first>`
+`Reconciliation Window Note: <how many recent turns were supplied to logger>`
 
 Do not invoke `@journal-logger` with only a meta-instruction like `log the current interaction`, because that causes the logger to record the wrapper instruction instead of the user's actual prompt.
 

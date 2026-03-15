@@ -16,6 +16,15 @@ Expected fields in the subagent prompt:
 - `Changes Made: <concise summary>`
 - `Context and Reasons for Changes: <concise context/reasoning>`
 
+Strongly recommended fields for reliable reconciliation:
+- `Recent User Turns:` followed by a newline-delimited list of recent user prompts with mode labels, newest first.
+- `Reconciliation Window Note:` concise note describing how many recent turns were provided by the caller.
+
+`Recent User Turns:` line format (authoritative when present):
+- `- [<Mode>] <verbatim prompt text>` where `<Mode>` is one of `Ask|Plan|Edit|Agent`.
+- Treat each listed line as a distinct candidate interaction during reconciliation, even if that turn is not visible in current chat context.
+- Preserve prompt text exactly as provided after the mode label when writing missing entries.
+
 If wrapper text surrounds these fields, ignore the wrapper text and use only the structured field values.
 
 Never log the subagent instruction itself, such as `Log the current interaction where the user asked...`.
@@ -52,11 +61,14 @@ Before doing any reconciliation:
 
 Run unless the fast-path duplicate check (step 2 above) matched:
 1. Read top 75 lines of `JOURNAL.md`.
-2. Compare with **all** recent visible conversation turns (Ask, Plan, Edit, Agent). Ask-mode turns are especially likely to be missing because Copilot cannot invoke subagents in Ask mode.
-3. Identify missing interactions within this bounded window.
-4. Prepend missing entries first (newest missing to oldest missing).
-5. Prepend current interaction last (newest overall).
-6. Confirm reverse-chronological ordering.
+2. Compare with **all** recent visible conversation turns (Ask, Plan, Edit, Agent).
+3. If `Recent User Turns:` is provided in the invocation payload, merge that list into the reconciliation source of truth and prioritize verbatim prompt text from that payload list.
+4. Ask-mode turns are especially likely to be missing because Copilot cannot invoke subagents in Ask mode, so caller-provided recent turns should be treated as authoritative when present.
+5. For each caller-provided turn absent from `JOURNAL.md` within the reconciliation window, prepend a missing-entry log using the provided mode label and prompt text.
+6. Identify missing interactions within this bounded window.
+7. Prepend missing entries first (newest missing to oldest missing).
+8. Prepend current interaction last (newest overall).
+9. Confirm reverse-chronological ordering.
 
 If reconciliation is bounded by window size, state that limitation in context.
 
@@ -74,8 +86,9 @@ Use:
 `User: default_user`
 
 One-time normalization rule:
-- Replace `default_user` with `git config user.email` if available.
-- Otherwise use `$USER`.
+- Replace `default_user` with git identity from `git config user.email` (preferred) or `git config user.name`.
+- If a GitHub username is explicitly available in current runtime metadata, it may be used.
+- Otherwise use `$USER` as the final fallback.
 - After replacement, keep that value stable unless explicitly requested to change.
 
 ## CoPilot Mode Source of Truth
@@ -111,7 +124,7 @@ Before duplicate checks or reconciliation comparisons:
 ### **New Interaction**
 - **Agent Version**: [Agent Version]
 - **Date**: [MM-DD-YYYY HH:MM]
-- **User**: [normalized user identifier]
+- **User**: [git/github user identifier]
 - **Prompt**: [strictly verbatim user prompt. Do not truncate or summarize.]
 - **CoPilot Mode**: [Ask|Plan|Edit|Agent]
 - **CoPilot Model**: [actual runtime model name]
