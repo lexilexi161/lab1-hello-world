@@ -1,0 +1,133 @@
+# Prompts History
+
+Automatically captured prompt log. Newest entries at the top.
+
+### 03-19-2026 09:05
+- **Mode**: Agent
+- **Model**: N/A
+- **Prompt**: here's the output:
+
+cat .github/hooks/debug-last-payload.json
+{"timestamp":"2026-03-19T07:46:15.020Z","hook_event_name":"UserPromptSubmit","session_id":"c958794e-1da4-4c4d-9bee-ec72a4ad6d25","transcript_path":"/Users/denis/Library/Application Support/Code/User/workspaceStorage/6a4a0ceae9d2848f294c3c545dc70ef5/GitHub.copilot-chat/transcripts/c958794e-1da4-4c4d-9bee-ec72a4ad6d25.jsonl","prompt":"ok, I am trying another prompt","cwd":"/Users/denis/workspace/AI/epita/epita-github/lab1-hello-world"}
+
+### 03-19-2026 09:03
+- **Mode**: Agent
+- **Model**: N/A
+- **Prompt**: can you update the hook script so that the #file:prompts_history.md file gets committed to the local git repo after each turn?
+
+### 03-19-2026 09:00
+- **Mode**: Agent
+- **Model**: N/A
+- **Socratic**: ON
+- **Prompt**: can you revert the hook to not deal with the Socratic mode (because it is not working)
+
+### 03-19-2026 08:59
+- **Mode**: Agent
+- **Model**: N/A
+- **Socratic**: ON
+- **Prompt**: can you add an auto player mode where the computer tries to gues the secret word automatically?
+
+### 03-19-2026 08:58
+- **Mode**: Agent
+- **Model**: N/A
+- **Socratic**: ON
+- **Prompt**: turn socratic mode off and implement a hangman game
+
+### 03-19-2026 08:57
+- **Mode**: Agent
+- **Model**: N/A
+- **Socratic**: ON
+- **Prompt**: here's the output:
+
+cat .github/hooks/debug-last-payload.json
+{"timestamp":"2026-03-19T07:46:15.020Z","hook_event_name":"UserPromptSubmit","session_id":"c958794e-1da4-4c4d-9bee-ec72a4ad6d25","transcript_path":"/Users/denis/Library/Application Support/Code/User/workspaceStorage/6a4a0ceae9d2848f294c3c545dc70ef5/GitHub.copilot-chat/transcripts/c958794e-1da4-4c4d-9bee-ec72a4ad6d25.jsonl","prompt":"ok, I am trying another prompt","cwd":"/Users/denis/workspace/AI/epita/epita-github/lab1-hello-world"}
+
+### 03-19-2026 08:57
+- **Mode**: Agent
+- **Model**: N/A
+- **Prompt**: Now, if you take a look at #file:copilot-instructions.md  you will notice that the is a Socratic mode that can be turned on or off. Can you update the hook script to capture if Socratic mode is on of off?
+
+### 03-19-2026 08:54
+- **Mode**: Agent
+- **Model**: N/A
+- **Prompt**: here it is:
+
+cat .github/hooks/de
+bug-stop-payload.json 
+{"timestamp":"2026-03-19T07:53:58.446Z","hook_event_name":"Stop","session_id":"c958794e-1da4-4c4d-9bee-ec72a4ad6d25","transcript_path":"/Users/denis/Library/Application Support/Code/User/workspaceStorage/6a4a0ceae9d2848f294c3c545dc70ef5/GitHub.copilot-chat/transcripts/c958794e-1da4-4c4d-9bee-ec72a4ad6d25.jsonl","stop_hook_active":false,"cwd":"/Users/denis/workspace/AI/epita/epita-github/lab1-hello-world"}%                                    
+
+### 03-19-2026 08:53
+- **Mode**: Agent
+- **Model**: N/A
+- **Prompt**: testing the new Stop hook
+
+### 03-19-2026 08:52
+- **Mode**: Agent
+- **Model**: N/A
+- **Prompt**: yes, do so
+
+### 03-19-2026 08:52
+- **Mode**: Agent
+- **Model**: N/A
+- **Prompt**: it looks like the Stop hook is the equivalent of the post response hook I was look for, isn't it?
+
+### 03-19-2026 08:51
+- **Mode**: Agent
+- **Model**: N/A
+- **Prompt**: do not do anything yet, help me understand the Stop hook: what does it mean that it fires at session end? What is a session end?
+
+### 03-19-2026 08:49
+- **Mode**: Agent
+- **Model**: N/A
+- **Prompt**: Do not modify anything yet, but could the hook be ran when CoPilot answers the prompt rather then just before the prompt is sent? Perhaps the model name then becomes available?
+
+### 03-19-2026 08:48
+- **Mode**: Agent
+- **Model**: N/A
+- **Prompt**: here's the output:
+
+cat .github/hooks/debug-last-payload.json
+{"timestamp":"2026-03-19T07:46:15.020Z","hook_event_name":"UserPromptSubmit","session_id":"c958794e-1da4-4c4d-9bee-ec72a4ad6d25","transcript_path":"/Users/denis/Library/Application Support/Code/User/workspaceStorage/6a4a0ceae9d2848f294c3c545dc70ef5/GitHub.copilot-chat/transcripts/c958794e-1da4-4c4d-9bee-ec72a4ad6d25.jsonl","prompt":"ok, I am trying another prompt","cwd":"/Users/denis/workspace/AI/epita/epita-github/lab1-hello-world"}
+
+### 03-19-2026 08:46
+- **Mode**: unknown
+- **Model**: unknown
+- **Prompt**: here's the output:
+
+cat .github/hooks/debug-last-payload.json
+{"timestamp":"2026-03-19T07:46:15.020Z","hook_event_name":"UserPromptSubmit","session_id":"c958794e-1da4-4c4d-9bee-ec72a4ad6d25","transcript_path":"/Users/denis/Library/Application Support/Code/User/workspaceStorage/6a4a0ceae9d2848f294c3c545dc70ef5/GitHub.copilot-chat/transcripts/c958794e-1da4-4c4d-9bee-ec72a4ad6d25.jsonl","prompt":"ok, I am trying another prompt","cwd":"/Users/denis/workspace/AI/epita/epita-github/lab1-hello-world"}
+
+### 03-19-2026 08:46
+- **Mode**: unknown
+- **Model**: unknown
+- **Prompt**: ok, I am trying another prompt
+
+### 03-19-2026 08:44
+- **Mode**: unknown
+- **Model**: unknown
+- **Prompt**: going back to the #file:log-prompt-history.sh hook, I am now seeing Unkwown entries in the #file:prompts_history.md file. I think it is because i was in Ask mode with GPT4.1. Can you fix that?
+
+### 03-19-2026 08:42
+- **Mode**: unknown
+- **Model**: unknown
+- **Prompt**: yes please, go ahead
+
+### 03-19-2026 08:41
+- **Mode**: unknown
+- **Model**: unknown
+- **Prompt**: turn socratic mode off
+
+### 03-19-2026 08:41
+- **Mode**: unknown
+- **Model**: unknown
+- **Prompt**: the guessed letters so far, the current guess, and the number of lives left, 
+
+### 03-19-2026 08:40
+- **Mode**: unknown
+- **Model**: unknown
+- **Prompt**: can you implement a hangman game in python?
+
+### 03-19-2026 08:38
+- **Mode**: Agent
+- **Model**: Claude Sonnet 4.6
+- **Prompt**: can you review main.py?
