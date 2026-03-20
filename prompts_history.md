@@ -2,6 +2,13 @@
 
 Automatically captured prompt log. Newest entries at the top.
 
+### 03-20-2026 09:30
+- **Mode**: Agent
+- **Model**: N/A
+- **Prompt**: update the script so that it has an internal version number, "version = X.YZ", which you must increment each time you edit the file. So, for example, start with 1.01, then move to 1.02, then 1.03 etc... when you hit 1.99, move to 2.00 etc...
+Also, can you make it so that there is a flag at the top of the script that will enable or disable the copy of the transcript file locally, keeping its original name? 
+Last, can you ensure the script is compatible with windows PowerShell/CMD?
+
 ### 03-19-2026 09:09
 - **Mode**: N/A
 - **Model**: N/A
