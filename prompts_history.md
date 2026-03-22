@@ -14,3 +14,6 @@ Automatically captured prompt log. Entries are appended in chronological order (
 ### 22-03-2026 14:47
 - **Prompt**: what do you suggest for the rendering?
 
+### 22-03-2026 14:51
+- **Prompt**: ok, let's go with terminal rendering.  Can you provide a skeleton for the application, using just stubs with comments and TODOs to help me figure out what to do?
+
