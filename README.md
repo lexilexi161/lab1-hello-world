@@ -1,6 +1,6 @@
 # Hello World
 
-A simple Python script that prints "Hello, World!" to the console.t
+A simple Python script that prints "Hello, World!" to the console.
 
 This project is now used as a starting point and reference for students in the AI4SE course to practice using CoPilot for software development. It includes re-usable custom instructions and journal-logger agent configurations as well as guidelines for interacting with CoPilot and logging those interactions in a journal.
 
@@ -71,9 +71,6 @@ You can easily reuse the custom instructions and journal-logger agent in any new
   - `.github/copilot-instructions.md`
   - `.github/agents/journal-logger.agent.md`
   - (Optional) Add a fresh `JOURNAL.md` to your new repo root.
-2. **Update as needed:**
-  - Edit the instructions file to match your new project's rules or style.
-  - Update the user identity or logging format in the agent file if required.
 3. **That's it!**
   - No installation or extra setup is needed. Copilot and compatible AI tools will automatically use these files if present.
   - All prompt interactions will be logged in `JOURNAL.md` in the new project.
