@@ -16,3 +16,6 @@ Automatically captured prompt log. Entries are appended in chronological order (
 ### 12-04-2026 15:02
 - **Prompt**: Log this interaction where the user requested a code review of main.py and asked to turn Socratic mode off. The user requested a CODE_REVIEW.md file be generated, and it was completed with a comprehensive review covering critical issues (error handling, silent fallback, sentence count calculation), medium priority issues (stop words, type hints, input validation), and minor issues (magic numbers, documentation). Note that Socratic mode was disabled per user request.
 
+### 12-04-2026 15:03
+- **Prompt**: generate the code explorer site
+
